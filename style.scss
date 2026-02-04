@@ -1,0 +1,220 @@
+
+$bg-color: #e6e6e6; 
+$card-dark-bg: #222831; 
+$text-light: #ffffff;
+$text-muted: #c2c2c2;
+$gradient-overlay: linear-gradient(135deg, rgba(114, 97, 33, 0.6) 0%, rgba(200, 169, 56, 0.4) 100%);
+$btn-gradient: linear-gradient(to right, #ece9e6, #ffffff);
+$accent-btn: linear-gradient(to right, #ded6a5, #d6d0b2);
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: $bg-color;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.weather-card {
+  display: flex;
+  width: 800px;
+  height: 450px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden; 
+  background-color: $card-dark-bg;
+
+  .weather-side {
+    position: relative;
+    height: 100%;
+    width: 40%; 
+    border-radius: 25px;
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1353&q=80'); // Plaj görseli
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease;
+    z-index: 10;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: $gradient-overlay;
+      border-radius: 25px;
+      z-index: -1;
+    }
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    color: $text-light;
+
+    .date-container {
+      .date-dayname {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      .date-day {
+        display: block;
+        font-size: 14px;
+        font-weight: 400;
+        opacity: 0.8;
+      }
+      .location {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+        font-size: 14px;
+        i {
+          width: 16px;
+          height: 16px;
+          margin-right: 5px;
+        }
+      }
+    }
+
+    .weather-container {
+      .weather-icon {
+        width: 52px;
+        height: 52px;
+        margin-bottom: 10px;
+      }
+      .weather-temp {
+        font-size: 52px;
+        font-weight: 800;
+      }
+      .weather-desc {
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 5px;
+      }
+    }
+  }
+
+  .info-side {
+    width: 60%;
+    height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: $card-dark-bg;
+    color: $text-light;
+ 
+    .today-info {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      
+      div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .title {
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-muted;
+          text-transform: uppercase;
+        }
+        .value {
+          font-size: 14px;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .week-list {
+      display: flex;
+      list-style: none;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding: 10px 0;
+      
+      li {
+        background-color: transparent;
+        border-radius: 10px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.3s ease;
+        
+        i {
+          width: 24px;
+          height: 24px;
+          margin-bottom: 10px;
+          color: $text-light; 
+        }
+        
+        .day-name {
+          font-size: 12px;
+          margin-bottom: 5px;
+          color: $text-muted;
+        }
+        .day-temp {
+          font-size: 14px;
+          font-weight: 700;
+        }
+
+        &.active {
+          background-color: #fff;
+          box-shadow: 0 0 15px rgba(0,0,0,0.2);
+          transform: scale(1.1);
+          
+          i, .day-name, .day-temp {
+            color: #222831;
+          }
+        }
+        
+        &:hover:not(.active) {
+          background-color: rgba(255,255,255,0.1);
+        }
+      }
+    }
+
+    .location-container {
+      .location-button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        outline: none;
+        border-radius: 25px;
+        background: $accent-btn;
+        color: #222831;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s;
+        
+        i {
+          width: 18px;
+          margin-right: 8px;
+        }
+
+        &:hover {
+          transform: scale(1.02);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Musat Hava Durumu Hizmetleri</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/feather-icons/dist/feather.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="weather-card">
+        <div class="weather-side">
+          <div class="weather-gradient"></div>
+          <div class="date-container">
+            <h2 class="date-dayname">...</h2>
+            <span class="date-day">...</span>
+            <span class="location">
+              <i data-feather="map-pin"></i> Konum Bulunuyor...
+            </span>
+          </div>
+          <div class="weather-container">
+            <i data-feather="loader" class="weather-icon"></i>
+            <h1 class="weather-temp">--°C</h1>
+            <h3 class="weather-desc">...</h3>
+          </div>
+        </div>
+
+        <div class="info-side">
+          <div class="today-info-container">
+            <div class="today-info">
+              <div class="precipitation">
+                <span class="title">YAĞIŞ İHTİMALİ</span>
+                <span class="value" id="precip-val">-- %</span>
+              </div>
+              <div class="humidity">
+                <span class="title">NEM ORANI</span>
+                <span class="value" id="humidity-val">-- %</span>
+              </div>
+              <div class="wind">
+                <span class="title">RÜZGAR</span>
+                <span class="value" id="wind-val">-- km/s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-container">
+            <ul class="week-list"></ul>
+          </div>
+
+          <div class="location-container">
+            <button class="location-button">
+              <i data-feather="map-pin"></i>
+              <span>Konum Değiştir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

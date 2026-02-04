@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #e6e6e6;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.weather-card {
+  display: flex;
+  width: 800px;
+  height: 450px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  background-color: #222831;
+}
+.weather-card .weather-side {
+  position: relative;
+  height: 100%;
+  width: 40%;
+  border-radius: 25px;
+  background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1353&q=80");
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.3s ease;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  color: #ffffff;
+}
+.weather-card .weather-side::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(114, 97, 33, 0.6) 0%, rgba(200, 169, 56, 0.4) 100%);
+  border-radius: 25px;
+  z-index: -1;
+}
+.weather-card .weather-side .date-container .date-dayname {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.weather-card .weather-side .date-container .date-day {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.weather-card .weather-side .date-container .location {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.weather-card .weather-side .date-container .location i {
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+}
+.weather-card .weather-side .weather-container .weather-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 10px;
+}
+.weather-card .weather-side .weather-container .weather-temp {
+  font-size: 52px;
+  font-weight: 800;
+}
+.weather-card .weather-side .weather-container .weather-desc {
+  font-size: 20px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+.weather-card .info-side {
+  width: 60%;
+  height: 100%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #222831;
+  color: #ffffff;
+}
+.weather-card .info-side .today-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.weather-card .info-side .today-info div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.weather-card .info-side .today-info div .title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c2c2c2;
+  text-transform: uppercase;
+}
+.weather-card .info-side .today-info div .value {
+  font-size: 14px;
+  font-weight: 600;
+}
+.weather-card .info-side .week-list {
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 10px 0;
+}
+.weather-card .info-side .week-list li {
+  background-color: transparent;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.weather-card .info-side .week-list li i {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+.weather-card .info-side .week-list li .day-name {
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #c2c2c2;
+}
+.weather-card .info-side .week-list li .day-temp {
+  font-size: 14px;
+  font-weight: 700;
+}
+.weather-card .info-side .week-list li.active {
+  background-color: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+}
+.weather-card .info-side .week-list li.active i, .weather-card .info-side .week-list li.active .day-name, .weather-card .info-side .week-list li.active .day-temp {
+  color: #222831;
+}
+.weather-card .info-side .week-list li:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.weather-card .info-side .location-container .location-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  outline: none;
+  border-radius: 25px;
+  background: linear-gradient(to right, #ded6a5, #d6d0b2);
+  color: #222831;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.weather-card .info-side .location-container .location-button i {
+  width: 18px;
+  margin-right: 8px;
+}
+.weather-card .info-side .location-container .location-button:hover {
+  transform: scale(1.02);
+}/*# sourceMappingURL=style.css.map */
